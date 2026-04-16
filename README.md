@@ -1,4 +1,4 @@
-# @toster/react-toast
+# ping-toasts
 
 Production-ready React toast/notification library with global APIs, queue support, headless control, and deep customization.
 
