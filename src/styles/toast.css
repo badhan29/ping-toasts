@@ -1,0 +1,470 @@
+:root {
+  --toster-bg: rgba(11, 24, 56, 0.92);
+  --toster-bg-alt: rgba(255, 255, 255, 0.96);
+  --toster-text: #e8edf8;
+  --toster-text-dark: #101733;
+  --toster-muted: #97a4c7;
+  --toster-shadow: 0 18px 42px rgba(3, 8, 27, 0.45);
+  --toster-radius: 14px;
+  --toster-padding: 14px;
+  --toster-width: min(360px, calc(100vw - 24px));
+  --toster-z: 9999;
+}
+
+.toster-root[data-theme="light"] .toster-toast {
+  background: linear-gradient(160deg, #ffffff, #f1f5ff);
+  color: var(--toster-text-dark);
+}
+
+.toster-root[data-theme="dark"] .toster-toast {
+  background: linear-gradient(160deg, rgba(10, 22, 53, 0.95), rgba(6, 13, 35, 0.95));
+  color: var(--toster-text);
+}
+
+@media (prefers-color-scheme: dark) {
+  .toster-root[data-theme="system"] .toster-toast {
+    background: linear-gradient(160deg, rgba(10, 22, 53, 0.95), rgba(6, 13, 35, 0.95));
+    color: var(--toster-text);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .toster-root[data-theme="system"] .toster-toast {
+    background: linear-gradient(160deg, #ffffff, #f1f5ff);
+    color: var(--toster-text-dark);
+  }
+}
+
+.toster-viewport {
+  position: fixed;
+  z-index: var(--toster-z);
+  display: flex;
+  flex-direction: column;
+  gap: var(--toster-spacing, 10px);
+  pointer-events: none;
+}
+
+.toster-top-right {
+  top: 12px;
+  right: 12px;
+}
+
+.toster-top-left {
+  top: 12px;
+  left: 12px;
+}
+
+.toster-bottom-right {
+  right: 12px;
+  bottom: 12px;
+}
+
+.toster-bottom-left {
+  left: 12px;
+  bottom: 12px;
+}
+
+.toster-toast {
+  width: var(--toster-width);
+  box-shadow: var(--toster-shadow);
+  border-radius: var(--toster-radius);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: var(--toster-padding);
+  pointer-events: auto;
+  overflow: hidden;
+  position: relative;
+  transform-origin: center;
+  animation-name: var(--toster-animation-name, toster-slide-in);
+  animation-duration: var(--toster-animation-duration, 220ms);
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.toster-animation-slide {
+  --toster-animation-name: toster-slide-in;
+}
+
+.toster-animation-fade {
+  --toster-animation-name: toster-fade-in;
+}
+
+.toster-animation-zoom {
+  --toster-animation-name: toster-zoom-in;
+}
+
+.toster-animation-bounce {
+  --toster-animation-name: toster-bounce-in;
+}
+
+.toster-animation-flip {
+  --toster-animation-name: toster-flip-in;
+}
+
+.toster-animation-swing {
+  --toster-animation-name: toster-swing-in;
+}
+
+.toster-animation-pop {
+  --toster-animation-name: toster-pop-in;
+}
+
+.toster-animation-drop {
+  --toster-animation-name: toster-drop-in;
+}
+
+.toster-animation-blur {
+  --toster-animation-name: toster-blur-in;
+}
+
+.toster-animation-rotate {
+  --toster-animation-name: toster-rotate-in;
+}
+
+.toster-animation-skew {
+  --toster-animation-name: toster-skew-in;
+}
+
+.toster-animation-slide-left {
+  --toster-animation-name: toster-slide-left-in;
+}
+
+.toster-animation-slide-right {
+  --toster-animation-name: toster-slide-right-in;
+}
+
+.toster-animation-slide-up {
+  --toster-animation-name: toster-slide-up-in;
+}
+
+.toster-animation-slide-down {
+  --toster-animation-name: toster-slide-down-in;
+}
+
+.toster-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toster-icon-success {
+  background: rgba(23, 197, 122, 0.18);
+  color: #17c57a;
+}
+
+.toster-icon-error {
+  background: rgba(244, 92, 122, 0.18);
+  color: #f45c7a;
+}
+
+.toster-icon-info {
+  background: rgba(70, 166, 255, 0.2);
+  color: #46a6ff;
+}
+
+.toster-icon-warning {
+  background: rgba(255, 184, 64, 0.18);
+  color: #ffb840;
+}
+
+.toster-icon-loading {
+  background: rgba(110, 131, 255, 0.2);
+  color: #92a0ff;
+}
+
+.toster-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 999px;
+  animation: toster-spin 0.7s linear infinite;
+}
+
+.toster-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.toster-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.toster-message {
+  font-size: 14px;
+  line-height: 1.45;
+  opacity: 0.9;
+  overflow-wrap: anywhere;
+}
+
+.toster-action {
+  margin-top: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+  cursor: pointer;
+}
+
+.toster-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.toster-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, rgba(84, 180, 255, 0.9), rgba(0, 214, 199, 0.9));
+  animation: toster-progress linear forwards;
+  animation-duration: var(--toster-duration, 3000ms);
+}
+
+.toster-type-success {
+  border-left: 3px solid #17c57a;
+}
+
+.toster-type-info {
+  border-left: 3px solid #46a6ff;
+}
+
+.toster-type-warning {
+  border-left: 3px solid #ffb840;
+}
+
+.toster-type-error {
+  border-left: 3px solid #f45c7a;
+}
+
+.toster-type-loading {
+  border-left: 3px solid #8e9dff;
+}
+
+@keyframes toster-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes toster-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes toster-slide-in {
+  from {
+    transform: translateY(-20px) scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes toster-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes toster-zoom-in {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes toster-bounce-in {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes toster-flip-in {
+  from {
+    transform: perspective(800px) rotateX(-80deg);
+    opacity: 0;
+  }
+  to {
+    transform: perspective(800px) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes toster-swing-in {
+  0% {
+    transform: rotate(-8deg) translateY(-10px);
+    opacity: 0;
+  }
+  60% {
+    transform: rotate(4deg) translateY(2px);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(0deg) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toster-pop-in {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes toster-drop-in {
+  from {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toster-blur-in {
+  from {
+    filter: blur(8px);
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    filter: blur(0);
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes toster-rotate-in {
+  from {
+    transform: rotate(-6deg) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes toster-skew-in {
+  from {
+    transform: skewX(-10deg) translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: skewX(0deg) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toster-slide-left-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toster-slide-right-in {
+  from {
+    transform: translateX(-40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toster-slide-up-in {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toster-slide-down-in {
+  from {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .toster-top-right,
+  .toster-top-left,
+  .toster-bottom-right,
+  .toster-bottom-left {
+    left: 12px;
+    right: 12px;
+  }
+
+  .toster-toast {
+    width: 100%;
+  }
+}
+
+.toster-paused .toster-progress {
+  animation-play-state: paused;
+}
